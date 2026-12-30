@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
 export default function AdminLogin() {
@@ -37,43 +38,59 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4">
-      <div className="max-w-md w-full">
+    <div className="min-h-screen bg-[#050505] flex items-center justify-center px-4 relative overflow-hidden">
+      <div className="absolute inset-0 studio-grain opacity-50 pointer-events-none" />
+      <div className="absolute w-[480px] h-[480px] gold-halo pointer-events-none" />
+
+      <div className="relative z-10 max-w-md w-full rounded-3xl bg-[#0c0c0e]/95 border border-[#faf7ee]/12 p-8 sm:p-10 backdrop-blur-xl">
         <div className="text-center mb-8">
-          <div className="w-16 h-16 border-2 border-accent flex items-center justify-center mx-auto mb-4">
-            <span className="text-accent text-4xl font-bold">V</span>
-          </div>
-          <h1 className="text-3xl font-bold text-white mb-2">Admin Panel</h1>
-          <p className="text-secondary-text">Venny Studio Yönetim Paneli</p>
+          <Image
+            src="/venny-studio-logo.png"
+            alt="Venny Studio"
+            width={88}
+            height={88}
+            priority
+            className="w-20 h-20 object-contain logo-blend mx-auto mb-4"
+          />
+          <h1 className="font-display text-2xl font-bold text-[#faf7ee] tracking-wide">
+            Master Control
+          </h1>
+          <p className="text-xs uppercase tracking-[0.25em] text-[#ffd01a] mt-1">
+            Venny Studio Yönetim Paneli
+          </p>
         </div>
 
-        <form onSubmit={handleLogin} className="space-y-6">
+        <form onSubmit={handleLogin} className="space-y-5">
           <div>
-            <label className="block text-white text-sm mb-2">E-posta</label>
+            <label className="block text-[11px] uppercase tracking-[0.18em] text-[#9e9a8e] mb-1.5">
+              E-posta
+            </label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full bg-secondary-background border border-accent/20 text-white px-4 py-3 focus:border-accent focus:outline-none transition-colors duration-300"
+              className="w-full rounded-xl bg-[#050505] border border-[#faf7ee]/15 text-[#faf7ee] px-4 py-3 text-sm focus:border-[#ffd01a] focus:outline-none transition-colors"
               placeholder="admin@vennystudio.com"
             />
           </div>
 
           <div>
-            <label className="block text-white text-sm mb-2">Şifre</label>
+            <label className="block text-[11px] uppercase tracking-[0.18em] text-[#9e9a8e] mb-1.5">
+              Şifre
+            </label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full bg-secondary-background border border-accent/20 text-white px-4 py-3 focus:border-accent focus:outline-none transition-colors duration-300"
+              className="w-full rounded-xl bg-[#050505] border border-[#faf7ee]/15 text-[#faf7ee] px-4 py-3 text-sm focus:border-[#ffd01a] focus:outline-none transition-colors"
               placeholder="••••••••"
             />
           </div>
 
           {error && (
-            <div className="bg-red-500/10 border border-red-500/30 text-red-400 px-4 py-3 text-sm">
+            <div className="rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 px-4 py-3 text-xs font-medium">
               {error}
             </div>
           )}
@@ -81,15 +98,15 @@ export default function AdminLogin() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-accent text-black py-3 font-medium hover:bg-yellow-400 transition-colors duration-300 disabled:opacity-50"
+            className="w-full rounded-full bg-gradient-to-r from-[#ffd01a] via-[#f5b700] to-[#e09600] text-[#050505] py-3 text-sm font-bold hover:brightness-105 transition-all disabled:opacity-50 cursor-pointer"
           >
-            {loading ? 'Giriş yapılıyor...' : 'Giriş Yap'}
+            {loading ? 'Giriş yapılıyor...' : 'Giriş Yap →'}
           </button>
         </form>
 
-        <div className="mt-8 text-center">
-          <Link href="/" className="text-secondary-text hover:text-accent transition-colors duration-300 text-sm">
-            Ana sayfaya dön
+        <div className="mt-7 text-center">
+          <Link href="/" className="text-xs text-[#9e9a8e] hover:text-[#ffd01a] transition-colors">
+            ← Ana sayfaya dön
           </Link>
         </div>
       </div>
