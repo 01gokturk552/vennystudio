@@ -1,8 +1,25 @@
-import { redirect } from 'next/navigation';
-import { cookies } from 'next/headers';
+'use client';
 
-export default async function AdminLogout() {
-  const cookieStore = await cookies();
-  cookieStore.delete('admin_session');
-  redirect('/admin/login');
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+
+export default function AdminLogout() {
+  const router = useRouter();
+
+  useEffect(() => {
+    const logout = async () => {
+      try {
+        await fetch('/api/auth/logout', { method: 'POST' });
+      } finally {
+        router.replace('/admin/login');
+      }
+    };
+    logout();
+  }, [router]);
+
+  return (
+    <div className="min-h-screen bg-background flex items-center justify-center text-secondary-text">
+      Çıkış yapılıyor...
+    </div>
+  );
 }
