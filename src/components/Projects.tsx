@@ -11,12 +11,12 @@ interface Project {
   published: boolean;
 }
 
-const categoryGradients: Record<string, string> = {
-  Organizasyon: 'from-amber-500/30 via-yellow-500/15 to-orange-500/20',
-  Medya: 'from-yellow-400/25 via-amber-400/10 to-rose-500/20',
-  Reklam: 'from-orange-500/25 via-amber-500/15 to-yellow-400/20',
-  'İş Birlikleri': 'from-emerald-500/20 via-amber-500/10 to-yellow-400/20',
-  'Dijital Projeler': 'from-sky-500/20 via-indigo-500/10 to-amber-500/20',
+const categoryTones: Record<string, { bg: string; text: string }> = {
+  Organizasyon: { bg: 'bg-[#f5c400]', text: 'text-[#0d0d12]' },
+  Medya: { bg: 'bg-[#0d0d12]', text: 'text-[#f5c400]' },
+  Reklam: { bg: 'bg-[#ff6b35]', text: 'text-white' },
+  'İş Birlikleri': { bg: 'bg-[#10b981]', text: 'text-[#0d0d12]' },
+  'Dijital Projeler': { bg: 'bg-[#38bdf8]', text: 'text-[#0d0d12]' },
 };
 
 export const Projects: React.FC = () => {
@@ -53,32 +53,33 @@ export const Projects: React.FC = () => {
       : projects.filter((project) => project.category === activeCategory);
 
   return (
-    <section id="projects" className="py-24 md:py-32 bg-background">
-      <div className="container mx-auto px-4 md:px-8">
+    <section id="projects" className="py-20 md:py-28 bg-pop-canvas">
+      <div className="container mx-auto max-w-6xl px-5 md:px-10">
         <div className="text-center mb-12">
-          <span className="inline-block text-accent text-xs font-bold uppercase tracking-[0.2em] mb-3">
-            Portfolyo
-          </span>
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight text-white mb-6">
+          <span className="sticker-badge mb-4">Seçkin İşler</span>
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-[#0d0d12] mb-6">
             Projelerimiz
           </h2>
 
-          {/* Modern Pill Filter */}
-          <div className="flex flex-wrap justify-center gap-2.5 mt-6">
-            {categories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setActiveCategory(category)}
-                className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer border ${
-                  activeCategory === category
-                    ? 'bg-accent text-black border-accent shadow-[0_8px_24px_-8px_rgba(245,196,0,0.6)]'
-                    : 'bg-white/[0.03] text-secondary-text border-white/10 hover:border-accent/40 hover:text-white'
-                }`}
-              >
-                {category}
-              </button>
-            ))}
+          {/* Playful Sticker Filter Pills */}
+          <div className="flex flex-wrap justify-center gap-2.5">
+            {categories.map((category) => {
+              const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setActiveCategory(category)}
+                  className={`font-display text-sm font-bold px-5 py-2 rounded-full border-2 border-[#0d0d12] cursor-pointer transition-all duration-150 ${
+                    isActive
+                      ? 'bg-[#0d0d12] text-[#f5c400] shadow-[3px_3px_0_#f5c400] -translate-y-0.5'
+                      : 'bg-white text-[#0d0d12] shadow-[3px_3px_0_#0d0d12] hover:bg-[#fef6d8]'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -87,62 +88,60 @@ export const Projects: React.FC = () => {
             {[0, 1, 2].map((i) => (
               <div
                 key={i}
-                className="h-80 rounded-3xl bg-white/[0.03] border border-white/10 animate-pulse"
+                className="h-80 rounded-[24px] bg-white border-[2.5px] border-[#0d0d12] animate-pulse"
               />
             ))}
           </div>
         ) : filteredProjects.length === 0 ? (
-          <div className="text-center py-16 rounded-3xl bg-white/[0.02] border border-white/10">
-            <p className="text-white font-semibold text-lg mb-1">Bu kategoride henüz proje yok</p>
-            <p className="text-secondary-text text-sm">
+          <div className="pop-card rounded-[24px] bg-white p-12 text-center max-w-xl mx-auto">
+            <p className="font-display text-2xl font-bold text-[#0d0d12] mb-2">
+              Bu kategoride henüz proje yok
+            </p>
+            <p className="text-sm font-semibold text-[#525263]">
               Admin panelinden yeni projeler ekleyebilir veya farklı bir kategori seçebilirsin.
             </p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProjects.map((project) => {
-              const grad =
-                categoryGradients[project.category] ||
-                'from-accent/25 via-amber-500/10 to-white/5';
-
+              const tone = categoryTones[project.category] || {
+                bg: 'bg-[#f5c400]',
+                text: 'text-[#0d0d12]',
+              };
               return (
-                <div
+                <article
                   key={project.id}
-                  className="group flex flex-col rounded-3xl bg-white/[0.03] border border-white/10 overflow-hidden transition-all duration-300 hover:border-accent/40 hover:-translate-y-1.5 hover:shadow-[0_20px_50px_-20px_rgba(245,196,0,0.2)]"
+                  className="pop-card rounded-[24px] bg-white overflow-hidden flex flex-col"
                 >
-                  {/* Project Visual */}
                   <div
-                    className={`relative aspect-[16/10] bg-gradient-to-br ${grad} flex items-center justify-center overflow-hidden`}
+                    className={`relative aspect-[16/10] ${tone.bg} border-b-[2.5px] border-[#0d0d12] flex items-center justify-center p-6`}
                   >
-                    <div className="absolute inset-0 bg-dot-grid opacity-30" />
-                    <div className="relative z-10 w-16 h-16 rounded-2xl bg-black/40 border border-white/15 backdrop-blur-md flex items-center justify-center text-3xl font-black text-accent transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
-                      {project.title.charAt(0)}
-                    </div>
-                    <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-xs font-semibold text-white">
+                    <span className="font-display text-6xl font-bold opacity-90 select-none">
+                      <span className={tone.text}>{project.title.charAt(0)}</span>
+                    </span>
+                    <span className="absolute top-3.5 left-3.5 font-display text-xs font-bold px-3 py-1 rounded-full bg-white text-[#0d0d12] border-2 border-[#0d0d12]">
                       {project.category}
                     </span>
                   </div>
 
-                  {/* Project Info */}
                   <div className="p-6 flex-1 flex flex-col">
-                    <h3 className="text-xl font-bold text-white mb-2 group-hover:text-accent transition-colors">
+                    <h3 className="font-display text-xl font-bold text-[#0d0d12] mb-2">
                       {project.title}
                     </h3>
-                    <p className="text-secondary-text text-sm leading-relaxed mb-5 flex-1">
+                    <p className="text-sm font-semibold text-[#525263] leading-relaxed mb-5 flex-1">
                       {project.description}
                     </p>
                     <button
                       type="button"
-                      onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
-                      className="inline-flex items-center gap-2 text-accent text-sm font-semibold hover:text-white transition-colors cursor-pointer w-fit"
+                      onClick={() =>
+                        document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })
+                      }
+                      className="font-display inline-flex items-center gap-1.5 text-sm font-bold text-[#0d0d12] underline decoration-[#f5c400] decoration-[3px] underline-offset-4 hover:text-[#ff6b35] transition-colors cursor-pointer w-fit"
                     >
-                      Benzer Proje Konuşalım
-                      <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">
-                        →
-                      </span>
+                      Benzer Proje Konuşalım →
                     </button>
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>
