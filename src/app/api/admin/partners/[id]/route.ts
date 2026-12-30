@@ -6,11 +6,12 @@ const sql = neon(process.env.DATABASE_URL!);
 // PUT update partner
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { name, logo_url, website_url } = await request.json();
-    const id = parseInt(params.id);
+    const { id: idParam } = await params;
+    const id = parseInt(idParam);
 
     const result = await sql`
       UPDATE partners
@@ -29,10 +30,11 @@ export async function PUT(
 // DELETE partner
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const id = parseInt(params.id);
+    const { id: idParam } = await params;
+    const id = parseInt(idParam);
 
     await sql`DELETE FROM partners WHERE id = ${id}`;
 

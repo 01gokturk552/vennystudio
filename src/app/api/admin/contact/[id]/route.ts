@@ -6,11 +6,12 @@ const sql = neon(process.env.DATABASE_URL!);
 // PATCH mark as read
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { read } = await request.json();
-    const id = parseInt(params.id);
+    const { id: idParam } = await params;
+    const id = parseInt(idParam);
 
     const result = await sql`
       UPDATE contact_inquiries
@@ -29,10 +30,11 @@ export async function PATCH(
 // DELETE inquiry
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const id = parseInt(params.id);
+    const { id: idParam } = await params;
+    const id = parseInt(idParam);
 
     await sql`DELETE FROM contact_inquiries WHERE id = ${id}`;
 
