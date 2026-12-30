@@ -9,6 +9,41 @@ interface Stat {
   suffix: string;
 }
 
+const AnimatedCounter: React.FC<{ value: number; prefix: string; suffix: string; isVisible: boolean }> = ({
+  value,
+  prefix,
+  suffix,
+  isVisible,
+}) => {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!isVisible) return;
+
+    let current = 0;
+    const increment = value / 50;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= value) {
+        setCount(value);
+        clearInterval(timer);
+      } else {
+        setCount(Math.floor(current));
+      }
+    }, 30);
+
+    return () => clearInterval(timer);
+  }, [isVisible, value]);
+
+  return (
+    <span className="text-5xl md:text-6xl font-bold text-accent">
+      {prefix}
+      {count}
+      {suffix}
+    </span>
+  );
+};
+
 export const Statistics: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [stats, setStats] = useState<Stat[]>([
@@ -36,71 +71,23 @@ export const Statistics: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    fetchStats();
-  }, []);
-
-  const fetchStats = async () => {
-    try {
-      const response = await fetch('/api/statistics');
-      const data = await response.json();
-      if (data.length > 0) {
-        setStats(data);
+    let active = true;
+    const loadStats = async () => {
+      try {
+        const response = await fetch('/api/statistics');
+        const data = await response.json();
+        if (active && data.length > 0) {
+          setStats(data);
+        }
+      } catch (error) {
+        console.error('Error fetching statistics:', error);
       }
-    } catch (error) {
-      console.error('Error fetching statistics:', error);
-    }
-  };
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.5 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
+    };
+    loadStats();
+    return () => {
+      active = false;
+    };
   }, []);
-
-  const AnimatedCounter: React.FC<{ value: number; prefix: string; suffix: string }> = ({
-    value,
-    prefix,
-    suffix,
-  }) => {
-    const [count, setCount] = useState(0);
-
-    useEffect(() => {
-      if (!isVisible) return;
-
-      let current = 0;
-      const increment = value / 50;
-      const timer = setInterval(() => {
-        current += increment;
-        if (current >= value) {
-          setCount(value);
-          clearInterval(timer);
-        } else {
-          setCount(Math.floor(current));
-        }
-      }, 30);
-
-      return () => clearInterval(timer);
-    }, [isVisible, value]);
-
-    return (
-      <span className="text-5xl md:text-6xl font-bold text-accent">
-        {prefix}
-        {count}
-        {suffix}
-      </span>
-    );
-  };
 
   return (
     <section ref={sectionRef} className="py-20 md:py-32 bg-background">
@@ -115,7 +102,7 @@ export const Statistics: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {stats.map((stat, index) => (
             <div key={index} className="text-center">
-              <AnimatedCounter value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
+              <AnimatedCounter value={stat.value} prefix={stat.prefix} suffix={stat.suffix} isVisible={isVisible} />
               <p className="text-white text-xl mt-4">{stat.label}</p>
             </div>
           ))}

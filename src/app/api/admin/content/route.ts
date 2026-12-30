@@ -11,13 +11,13 @@ export async function GET() {
     `;
     
     const contentMap: Record<string, string> = {};
-    content.forEach((item: any) => {
+    (content as Array<{ section: string; key: string; value: string | null }>).forEach((item) => {
       contentMap[`${item.section}_${item.key}`] = item.value || '';
     });
 
     // Add stats values from statistics table
     const stats = await sql`SELECT * FROM statistics`;
-    stats.forEach((stat: any) => {
+    (stats as Array<{ label: string; value: number }>).forEach((stat) => {
       if (stat.label === 'Etkinlik') contentMap['stats_events'] = stat.value.toString();
       if (stat.label === 'Marka') contentMap['stats_brands'] = stat.value.toString();
       if (stat.label === 'Yıllık Deneyim') contentMap['stats_experience'] = stat.value.toString();

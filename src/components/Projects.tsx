@@ -19,20 +19,23 @@ export const Projects: React.FC = () => {
   const categories = ['All', 'Organizasyon', 'Medya', 'Reklam', 'İş Birlikleri', 'Dijital Projeler'];
 
   useEffect(() => {
-    fetchProjects();
+    let active = true;
+    const loadProjects = async () => {
+      try {
+        const response = await fetch('/api/projects');
+        const data = await response.json();
+        if (active) setProjects(data);
+      } catch (error) {
+        console.error('Error fetching projects:', error);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+    loadProjects();
+    return () => {
+      active = false;
+    };
   }, []);
-
-  const fetchProjects = async () => {
-    try {
-      const response = await fetch('/api/projects');
-      const data = await response.json();
-      setProjects(data);
-    } catch (error) {
-      console.error('Error fetching projects:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const filteredProjects =
     activeCategory === 'All'

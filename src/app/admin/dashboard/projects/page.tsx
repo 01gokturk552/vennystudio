@@ -16,10 +16,6 @@ export default function ProjectsManagement() {
   const [showModal, setShowModal] = useState(false);
   const [editingProject, setEditingProject] = useState<Project | null>(null);
 
-  useEffect(() => {
-    fetchProjects();
-  }, []);
-
   const fetchProjects = async () => {
     try {
       const response = await fetch('/api/admin/projects');
@@ -31,6 +27,25 @@ export default function ProjectsManagement() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    let active = true;
+    const loadProjects = async () => {
+      try {
+        const response = await fetch('/api/admin/projects');
+        const data = await response.json();
+        if (active) setProjects(data);
+      } catch (error) {
+        console.error('Error fetching projects:', error);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+    loadProjects();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleDelete = async (id: number) => {
     if (!confirm('Bu projeyi silmek istediğinizden emin misiniz?')) return;

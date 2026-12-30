@@ -15,10 +15,6 @@ export default function PartnersManagement() {
   const [showModal, setShowModal] = useState(false);
   const [editingPartner, setEditingPartner] = useState<Partner | null>(null);
 
-  useEffect(() => {
-    fetchPartners();
-  }, []);
-
   const fetchPartners = async () => {
     try {
       const response = await fetch('/api/admin/partners');
@@ -30,6 +26,25 @@ export default function PartnersManagement() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    let active = true;
+    const loadPartners = async () => {
+      try {
+        const response = await fetch('/api/admin/partners');
+        const data = await response.json();
+        if (active) setPartners(data);
+      } catch (error) {
+        console.error('Error fetching partners:', error);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+    loadPartners();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleDelete = async (id: number) => {
     if (!confirm('Bu ortağı silmek istediğinizden emin misiniz?')) return;

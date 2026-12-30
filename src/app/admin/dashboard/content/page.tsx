@@ -7,20 +7,23 @@ export default function ContentManagement() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchContent();
+    let active = true;
+    const loadContent = async () => {
+      try {
+        const response = await fetch('/api/admin/content');
+        const data = await response.json();
+        if (active) setContent(data);
+      } catch (error) {
+        console.error('Error fetching content:', error);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+    loadContent();
+    return () => {
+      active = false;
+    };
   }, []);
-
-  const fetchContent = async () => {
-    try {
-      const response = await fetch('/api/admin/content');
-      const data = await response.json();
-      setContent(data);
-    } catch (error) {
-      console.error('Error fetching content:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleSave = async () => {
     try {

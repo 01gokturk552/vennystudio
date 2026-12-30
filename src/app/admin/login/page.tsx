@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 export default function AdminLogin() {
@@ -28,7 +29,7 @@ export default function AdminLogin() {
         const data = await response.json();
         setError(data.message || 'Giriş başarısız');
       }
-    } catch (err) {
+    } catch {
       setError('Bir hata oluştu');
     } finally {
       setLoading(false);
@@ -87,9 +88,9 @@ export default function AdminLogin() {
         </form>
 
         <div className="mt-8 text-center">
-          <a href="/" className="text-secondary-text hover:text-accent transition-colors duration-300 text-sm">
+          <Link href="/" className="text-secondary-text hover:text-accent transition-colors duration-300 text-sm">
             Ana sayfaya dön
-          </a>
+          </Link>
         </div>
       </div>
     </div>

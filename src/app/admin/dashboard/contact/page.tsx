@@ -18,10 +18,6 @@ export default function ContactManagement() {
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchInquiries();
-  }, []);
-
   const fetchInquiries = async () => {
     try {
       const response = await fetch('/api/admin/contact');
@@ -33,6 +29,25 @@ export default function ContactManagement() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    let active = true;
+    const loadInquiries = async () => {
+      try {
+        const response = await fetch('/api/admin/contact');
+        const data = await response.json();
+        if (active) setInquiries(data);
+      } catch (error) {
+        console.error('Error fetching inquiries:', error);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+    loadInquiries();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleMarkAsRead = async (id: number) => {
     try {

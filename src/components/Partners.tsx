@@ -14,20 +14,23 @@ export const Partners: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchPartners();
+    let active = true;
+    const loadPartners = async () => {
+      try {
+        const response = await fetch('/api/partners');
+        const data = await response.json();
+        if (active) setPartners(data);
+      } catch (error) {
+        console.error('Error fetching partners:', error);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+    loadPartners();
+    return () => {
+      active = false;
+    };
   }, []);
-
-  const fetchPartners = async () => {
-    try {
-      const response = await fetch('/api/partners');
-      const data = await response.json();
-      setPartners(data);
-    } catch (error) {
-      console.error('Error fetching partners:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   if (loading) {
     return (
