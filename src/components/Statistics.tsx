@@ -21,7 +21,7 @@ const AnimatedCounter: React.FC<{ value: number; prefix: string; suffix: string;
     if (!isVisible) return;
 
     let current = 0;
-    const increment = value / 50;
+    const increment = value / 45;
     const timer = setInterval(() => {
       current += increment;
       if (current >= value) {
@@ -30,13 +30,13 @@ const AnimatedCounter: React.FC<{ value: number; prefix: string; suffix: string;
       } else {
         setCount(Math.floor(current));
       }
-    }, 30);
+    }, 28);
 
     return () => clearInterval(timer);
   }, [isVisible, value]);
 
   return (
-    <span className="text-5xl md:text-6xl font-bold text-accent">
+    <span className="text-5xl md:text-6xl font-black tracking-tight text-gradient-gold">
       {prefix}
       {count}
       {suffix}
@@ -60,7 +60,7 @@ export const Statistics: React.FC = () => {
           setIsVisible(true);
         }
       },
-      { threshold: 0.5 }
+      { threshold: 0.35 }
     );
 
     if (sectionRef.current) {
@@ -76,7 +76,7 @@ export const Statistics: React.FC = () => {
       try {
         const response = await fetch('/api/statistics');
         const data = await response.json();
-        if (active && data.length > 0) {
+        if (active && Array.isArray(data) && data.length > 0) {
           setStats(data);
         }
       } catch (error) {
@@ -90,22 +90,36 @@ export const Statistics: React.FC = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-20 md:py-32 bg-background">
+    <section ref={sectionRef} className="py-20 md:py-28 bg-background">
       <div className="container mx-auto px-4 md:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Rakamlarla Biz
-          </h2>
-          <div className="w-24 h-1 bg-accent mx-auto" />
-        </div>
+        <div className="relative rounded-[2.5rem] bg-gradient-to-br from-[#14141c] via-[#0e0e14] to-[#0a0a0e] border border-white/10 p-10 md:p-16 overflow-hidden">
+          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-accent/15 blur-[120px] pointer-events-none" />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-          {stats.map((stat, index) => (
-            <div key={index} className="text-center">
-              <AnimatedCounter value={stat.value} prefix={stat.prefix} suffix={stat.suffix} isVisible={isVisible} />
-              <p className="text-white text-xl mt-4">{stat.label}</p>
-            </div>
-          ))}
+          <div className="relative z-10 text-center mb-12">
+            <span className="inline-block text-accent text-xs font-bold uppercase tracking-[0.2em] mb-3">
+              Etkimiz
+            </span>
+            <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white">
+              Rakamlarla Venny Studio
+            </h2>
+          </div>
+
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {stats.map((stat, index) => (
+              <div
+                key={index}
+                className="rounded-3xl bg-white/[0.03] border border-white/10 p-8 text-center transition-all duration-300 hover:border-accent/40 hover:-translate-y-1"
+              >
+                <AnimatedCounter
+                  value={stat.value}
+                  prefix={stat.prefix}
+                  suffix={stat.suffix}
+                  isVisible={isVisible}
+                />
+                <p className="text-white/90 font-semibold text-lg mt-3">{stat.label}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

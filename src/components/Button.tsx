@@ -13,20 +13,24 @@ export const Button: React.FC<ButtonProps> = ({
   className = '',
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-medium transition-all duration-300 border';
-  
+  const baseStyles =
+    'inline-flex items-center justify-center gap-2 font-semibold rounded-full transition-all duration-300 cursor-pointer active:scale-[0.97] disabled:opacity-60 disabled:cursor-not-allowed';
+
   const variantStyles = {
-    primary: 'bg-accent text-black border-accent hover:bg-yellow-400 hover:border-yellow-400',
-    secondary: 'bg-transparent text-white border-white hover:bg-white hover:text-black',
-    outline: 'bg-transparent text-accent border-accent hover:bg-accent hover:text-black',
+    primary:
+      'bg-gradient-to-r from-[#F5C400] via-[#FFD84D] to-[#FF9F1C] text-black shadow-[0_10px_30px_-10px_rgba(245,196,0,0.55)] hover:shadow-[0_16px_40px_-8px_rgba(245,196,0,0.7)] hover:-translate-y-0.5',
+    secondary:
+      'bg-white/5 text-white border border-white/15 backdrop-blur-md hover:bg-white/12 hover:border-white/30 hover:-translate-y-0.5',
+    outline:
+      'bg-transparent text-accent border border-accent/60 hover:bg-accent hover:text-black hover:border-accent hover:shadow-[0_10px_25px_-8px_rgba(245,196,0,0.5)] hover:-translate-y-0.5',
   };
-  
+
   const sizeStyles = {
-    sm: 'px-4 py-2 text-sm',
-    md: 'px-6 py-3 text-base',
-    lg: 'px-8 py-4 text-lg',
+    sm: 'px-5 py-2.5 text-sm',
+    md: 'px-6 py-3 text-sm md:text-base',
+    lg: 'px-8 py-4 text-base md:text-lg',
   };
-  
+
   return (
     <button
       className={`${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
