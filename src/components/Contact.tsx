@@ -37,7 +37,7 @@ export const Contact: React.FC = () => {
       if (response.ok) {
         setStatusMessage({
           type: 'success',
-          text: 'Harika! Mesajın bize ulaştı, en kısa sürede sana dönüş yapacağız.',
+          text: 'Mesajın bize ulaştı. En kısa sürede dönüş yapacağız.',
         });
         setFormData({
           name: '',
@@ -71,81 +71,58 @@ export const Contact: React.FC = () => {
   };
 
   const inputClasses =
-    'w-full rounded-2xl bg-[#fffdf5] border-2 border-[#0d0d12] text-[#0d0d12] placeholder:text-[#7c7c8e] px-4 py-3 text-sm md:text-base font-semibold focus:outline-none focus:bg-[#fef6d8] focus:shadow-[3px_3px_0_#0d0d12] transition-all duration-150';
+    'w-full bg-transparent border-b border-[#faf7ee]/20 text-[#faf7ee] placeholder:text-[#9e9a8e]/60 py-3 text-sm md:text-base focus:border-[#ffd01a] focus:outline-none transition-colors';
 
   return (
-    <section id="contact" className="py-20 md:py-28 bg-pop-canvas">
-      <div className="container mx-auto max-w-6xl px-5 md:px-10">
-        <div className="text-center mb-12">
-          <span className="sticker-badge mb-4">İletişim</span>
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-[#0d0d12] mb-3">
-            Birlikte Üretelim
-          </h2>
-          <p className="text-base md:text-lg font-semibold text-[#525263] max-w-xl mx-auto">
-            Aklında bir proje, etkinlik veya kampanya mı var? Mesaj bırak, konuşup hayata geçirelim.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-7">
-          {/* Contact Info Cards */}
-          <div className="lg:col-span-2 space-y-4">
-            <div className="pop-card-sm rounded-[20px] bg-white p-5 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-[#f5c400] border-2 border-[#0d0d12] flex items-center justify-center flex-shrink-0 text-[#0d0d12]">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-xs font-bold text-[#525263] uppercase">E-posta</p>
-                <p className="font-display font-bold text-[#0d0d12]">info@vennystudio.com</p>
-              </div>
+    <section id="contact" className="py-24 md:py-32 bg-[#0c0c0e] border-t border-[#faf7ee]/10">
+      <div className="max-w-7xl mx-auto px-6 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14">
+          {/* Left Copy & Direct Info */}
+          <div className="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.3em] text-[#ffd01a] font-semibold mb-4">
+                İletişim
+              </p>
+              <h2 className="font-display text-4xl sm:text-5xl font-bold text-[#faf7ee] leading-[1.08] mb-6">
+                Birlikte <span className="text-solar-gold">Üretelim.</span>
+              </h2>
+              <p className="text-[#9e9a8e] text-base leading-relaxed mb-10 max-w-md">
+                Yeni bir kampanya, etkinlik veya prodüksiyon fikrin varsa bize yaz. 24 saat
+                içinde seninle iletişime geçelim.
+              </p>
             </div>
 
-            <div className="pop-card-sm rounded-[20px] bg-white p-5 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-[#10b981] border-2 border-[#0d0d12] flex items-center justify-center flex-shrink-0 text-[#0d0d12]">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
+            <div className="space-y-5 border-t border-[#faf7ee]/12 pt-8">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.25em] text-[#9e9a8e] mb-1">E-posta</p>
+                <a href="mailto:info@vennystudio.com" className="font-display text-lg text-[#faf7ee] hover:text-[#ffd01a] transition-colors">
+                  info@vennystudio.com
+                </a>
               </div>
               <div>
-                <p className="text-xs font-bold text-[#525263] uppercase">WhatsApp</p>
-                <p className="font-display font-bold text-[#0d0d12]">+90 555 000 0000</p>
-              </div>
-            </div>
-
-            <a
-              href="https://instagram.com/vennystudio"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pop-card-sm rounded-[20px] bg-white p-5 flex items-center gap-4"
-            >
-              <div className="w-12 h-12 rounded-xl bg-[#ff6b35] border-2 border-[#0d0d12] flex items-center justify-center flex-shrink-0 text-white">
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                </svg>
+                <p className="text-[10px] uppercase tracking-[0.25em] text-[#9e9a8e] mb-1">WhatsApp</p>
+                <p className="font-display text-lg text-[#faf7ee]">+90 555 000 0000</p>
               </div>
               <div>
-                <p className="text-xs font-bold text-[#525263] uppercase">Instagram</p>
-                <p className="font-display font-bold text-[#0d0d12]">@vennystudio</p>
+                <p className="text-[10px] uppercase tracking-[0.25em] text-[#9e9a8e] mb-1">Instagram</p>
+                <a
+                  href="https://instagram.com/vennystudio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-display text-lg text-[#ffd01a] hover:text-[#faf7ee] transition-colors"
+                >
+                  @vennystudio ↗
+                </a>
               </div>
-            </a>
-
-            <div className="pop-card-sm rounded-[20px] bg-[#0d0d12] text-white p-6">
-              <p className="font-display text-xs font-bold uppercase tracking-wider text-[#f5c400] mb-1">
-                Hızlı Dönüş Garantisi
-              </p>
-              <p className="text-sm font-semibold text-white/90">
-                Tüm proje ve iş birliği taleplerine 24 saat içinde dönüş yapıyoruz.
-              </p>
             </div>
           </div>
 
-          {/* Form Card */}
-          <div className="lg:col-span-3 pop-card rounded-[28px] bg-white p-6 md:p-9">
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Right Minimal Luxury Form */}
+          <div className="lg:col-span-7 rounded-3xl bg-[#050505] border border-[#faf7ee]/10 p-7 md:p-11">
+            <form onSubmit={handleSubmit} className="space-y-7">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
                 <div>
-                  <label className="block font-display text-sm font-bold text-[#0d0d12] mb-1.5">
+                  <label className="block text-[11px] uppercase tracking-[0.2em] text-[#9e9a8e] mb-1">
                     Ad Soyad *
                   </label>
                   <input
@@ -159,7 +136,7 @@ export const Contact: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block font-display text-sm font-bold text-[#0d0d12] mb-1.5">
+                  <label className="block text-[11px] uppercase tracking-[0.2em] text-[#9e9a8e] mb-1">
                     E-posta *
                   </label>
                   <input
@@ -174,9 +151,9 @@ export const Contact: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
                 <div>
-                  <label className="block font-display text-sm font-bold text-[#0d0d12] mb-1.5">
+                  <label className="block text-[11px] uppercase tracking-[0.2em] text-[#9e9a8e] mb-1">
                     Telefon
                   </label>
                   <input
@@ -189,8 +166,8 @@ export const Contact: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block font-display text-sm font-bold text-[#0d0d12] mb-1.5">
-                    Şirket / Kurum
+                  <label className="block text-[11px] uppercase tracking-[0.2em] text-[#9e9a8e] mb-1">
+                    Şirket / Marka
                   </label>
                   <input
                     type="text"
@@ -198,14 +175,14 @@ export const Contact: React.FC = () => {
                     value={formData.company}
                     onChange={handleChange}
                     className={inputClasses}
-                    placeholder="Marka veya Kurum Adı"
+                    placeholder="Marka Adı"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-display text-sm font-bold text-[#0d0d12] mb-1.5">
-                  İlgilendiğiniz Hizmet
+                <label className="block text-[11px] uppercase tracking-[0.2em] text-[#9e9a8e] mb-1">
+                  Hizmet Alanı
                 </label>
                 <select
                   name="service"
@@ -213,17 +190,17 @@ export const Contact: React.FC = () => {
                   onChange={handleChange}
                   className={inputClasses}
                 >
-                  <option value="">Seçiniz</option>
-                  <option value="Medya Çözümleri">Medya Çözümleri</option>
-                  <option value="Organizasyon Hizmetleri">Organizasyon Hizmetleri</option>
-                  <option value="Reklam ve İş Birliği">Reklam ve İş Birliği</option>
-                  <option value="Marka Danışmanlığı">Marka Danışmanlığı</option>
-                  <option value="Dijital Çözümler">Dijital Çözümler</option>
+                  <option value="" className="bg-[#0c0c0e]">Seçiniz</option>
+                  <option value="Medya Çözümleri" className="bg-[#0c0c0e]">Medya Çözümleri</option>
+                  <option value="Organizasyon Hizmetleri" className="bg-[#0c0c0e]">Organizasyon Hizmetleri</option>
+                  <option value="Reklam ve İş Birliği" className="bg-[#0c0c0e]">Reklam ve İş Birliği</option>
+                  <option value="Marka Danışmanlığı" className="bg-[#0c0c0e]">Marka Danışmanlığı</option>
+                  <option value="Dijital Çözümler" className="bg-[#0c0c0e]">Dijital Çözümler</option>
                 </select>
               </div>
 
               <div>
-                <label className="block font-display text-sm font-bold text-[#0d0d12] mb-1.5">
+                <label className="block text-[11px] uppercase tracking-[0.2em] text-[#9e9a8e] mb-1">
                   Mesajınız *
                 </label>
                 <textarea
@@ -233,16 +210,16 @@ export const Contact: React.FC = () => {
                   required
                   rows={4}
                   className={`${inputClasses} resize-none`}
-                  placeholder="Aklındaki fikri kısaca anlat..."
+                  placeholder="Projen hakkında kısaca bilgi ver..."
                 />
               </div>
 
               {statusMessage && (
                 <div
-                  className={`rounded-2xl border-2 border-[#0d0d12] px-4 py-3 text-sm font-bold ${
+                  className={`rounded-2xl px-4 py-3 text-sm font-medium border ${
                     statusMessage.type === 'success'
-                      ? 'bg-[#10b981] text-[#0d0d12]'
-                      : 'bg-[#ff6b35] text-white'
+                      ? 'bg-[#ffd01a]/10 border-[#ffd01a]/40 text-[#ffd01a]'
+                      : 'bg-red-500/10 border-red-500/40 text-red-300'
                   }`}
                 >
                   {statusMessage.text}

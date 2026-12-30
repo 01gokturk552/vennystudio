@@ -20,7 +20,7 @@ const AnimatedCounter: React.FC<{ value: number; prefix: string; suffix: string;
   useEffect(() => {
     if (!isVisible) return;
     let current = 0;
-    const increment = value / 40;
+    const increment = value / 42;
     const timer = setInterval(() => {
       current += increment;
       if (current >= value) {
@@ -34,7 +34,7 @@ const AnimatedCounter: React.FC<{ value: number; prefix: string; suffix: string;
   }, [isVisible, value]);
 
   return (
-    <span className="font-display text-5xl md:text-6xl font-bold leading-none">
+    <span className="font-display text-5xl md:text-7xl font-bold text-solar-gold leading-none">
       {prefix}
       {count}
       {suffix}
@@ -56,7 +56,7 @@ export const Statistics: React.FC = () => {
       ([entry]) => {
         if (entry.isIntersecting) setIsVisible(true);
       },
-      { threshold: 0.35 }
+      { threshold: 0.3 }
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
@@ -81,39 +81,21 @@ export const Statistics: React.FC = () => {
     };
   }, []);
 
-  const cardColors = [
-    'bg-[#f5c400] text-[#0d0d12]',
-    'bg-white text-[#0d0d12]',
-    'bg-[#ff6b35] text-white',
-  ];
-
   return (
-    <section ref={sectionRef} className="py-16 md:py-24 bg-[#0d0d12] border-y-[2.5px] border-[#0d0d12]">
-      <div className="container mx-auto max-w-6xl px-5 md:px-10">
-        <div className="text-center mb-10">
-          <span className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full bg-[#f5c400] text-[#0d0d12] border-2 border-[#0d0d12] mb-4">
-            Rakamlarla Biz
-          </span>
-          <h2 className="font-display text-3xl md:text-5xl font-bold text-white">
-            Büyüyen Enerji, Somut Sonuç
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <section ref={sectionRef} className="py-20 md:py-24 bg-[#0c0c0e] border-y border-[#faf7ee]/10">
+      <div className="max-w-7xl mx-auto px-6 md:px-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#faf7ee]/12">
           {stats.map((stat, index) => (
-            <div
-              key={index}
-              className={`rounded-[24px] border-[2.5px] border-[#0d0d12] shadow-[6px_6px_0_#f5c400] p-8 text-center transition-transform duration-200 hover:-translate-y-1 ${
-                cardColors[index % cardColors.length]
-              }`}
-            >
+            <div key={index} className="py-8 md:py-4 md:px-10 text-center">
               <AnimatedCounter
                 value={stat.value}
                 prefix={stat.prefix}
                 suffix={stat.suffix}
                 isVisible={isVisible}
               />
-              <p className="font-display font-bold text-lg mt-3 opacity-90">{stat.label}</p>
+              <p className="text-xs uppercase tracking-[0.26em] text-[#9e9a8e] mt-4 font-semibold">
+                {stat.label}
+              </p>
             </div>
           ))}
         </div>

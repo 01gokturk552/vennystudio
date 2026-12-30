@@ -9,7 +9,7 @@ const FAQS = [
   },
   {
     q: 'Sadece İstanbul içindeki projelerde mi çalışıyorsunuz?',
-    a: 'Hayır! Merkezimiz İstanbul’da olsa da Türkiye genelinde organizasyon, prodüksiyon ve uzaktan dijital/reklam kampanyaları yürütüyoruz.',
+    a: 'Hayır. Merkezimiz İstanbul’da olsa da Türkiye genelinde organizasyon, prodüksiyon ve uzaktan dijital/reklam kampanyaları yürütüyoruz.',
   },
   {
     q: 'Tek bir hizmet alabilir miyiz yoksa paket mi zorunlu?',
@@ -17,7 +17,7 @@ const FAQS = [
   },
   {
     q: 'Fiyatlandırma nasıl belirleniyor?',
-    a: 'Projenin kapsamı, çekim/etkinlik günü sayısı ve teslim ihtiyaçlarına göre özel ve şeffaf bir teklif hazırlıyoruz. Sürpriz maliyet çıkmaz.',
+    a: 'Projenin kapsamı, çekim/etkinlik günü sayısı ve teslim ihtiyaçlarına göre özel ve şeffaf bir teklif hazırlıyoruz.',
   },
 ];
 
@@ -25,43 +25,46 @@ export const FAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-20 md:py-28 bg-[#fef6d8] border-b-[2.5px] border-[#0d0d12]">
-      <div className="container mx-auto max-w-4xl px-5 md:px-10">
+    <section id="faq" className="py-24 md:py-28 bg-[#050505]">
+      <div className="max-w-4xl mx-auto px-6 md:px-10">
         <div className="text-center mb-12">
-          <span className="sticker-badge mb-4">Merak Edilenler</span>
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-[#0d0d12]">
-            Sıkça Sorulan Sorular
+          <p className="text-[11px] uppercase tracking-[0.3em] text-[#ffd01a] font-semibold mb-4">
+            SSS
+          </p>
+          <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#faf7ee]">
+            Merak Edilenler
           </h2>
         </div>
 
-        <div className="space-y-4">
+        <div className="border-t border-[#faf7ee]/12">
           {FAQS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div
-                key={item.q}
-                className="pop-card-sm rounded-[20px] bg-white overflow-hidden"
-              >
+              <div key={item.q} className="border-b border-[#faf7ee]/12">
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                  className="w-full py-6 flex items-center justify-between gap-4 text-left cursor-pointer"
                 >
-                  <span className="font-display text-lg font-bold text-[#0d0d12]">
+                  <span
+                    className={`font-display text-lg md:text-xl font-semibold transition-colors ${
+                      isOpen ? 'text-[#ffd01a]' : 'text-[#faf7ee]'
+                    }`}
+                  >
                     {item.q}
                   </span>
                   <span
-                    className={`w-9 h-9 rounded-full border-2 border-[#0d0d12] flex items-center justify-center font-display font-bold text-lg flex-shrink-0 transition-all duration-200 ${
-                      isOpen ? 'bg-[#0d0d12] text-[#f5c400] rotate-45' : 'bg-[#f5c400] text-[#0d0d12]'
+                    className={`text-xl text-[#ffd01a] transition-transform duration-300 flex-shrink-0 ${
+                      isOpen ? 'rotate-45' : ''
                     }`}
                   >
                     +
                   </span>
                 </button>
                 {isOpen && (
-                  <div className="px-6 pb-5 pt-0 text-sm md:text-base font-semibold text-[#525263] leading-relaxed border-t-2 border-[#0d0d12]/10">
-                    <div className="pt-4">{item.a}</div>
-                  </div>
+                  <p className="pb-6 text-sm md:text-base text-[#9e9a8e] leading-relaxed">
+                    {item.a}
+                  </p>
                 )}
               </div>
             );

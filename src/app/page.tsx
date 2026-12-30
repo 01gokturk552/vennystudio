@@ -11,7 +11,7 @@ import { Footer } from '@/components/Footer';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background md:pr-[72px] pb-[64px] md:pb-0">
+    <div className="min-h-screen bg-[#050505]">
       <Navigation />
       <Hero />
       <Services />

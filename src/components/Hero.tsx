@@ -1,172 +1,107 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { Button } from './Button';
 
-const marqueeItems = [
+const tickerItems = [
   'MEDYA PRODÜKSİYON',
   'ORGANİZASYON',
   'REKLAM & İŞ BİRLİĞİ',
   'MARKA DANIŞMANLIĞI',
-  'DİJİTAL ÇÖZÜMLER',
-  'YARATICI KONSEPT',
+  'DİJİTAL DENEYİM',
+  'SAHNE & ETKİNLİK',
 ];
 
 export const Hero: React.FC = () => {
   return (
     <section
       id="home"
-      className="relative bg-pop-canvas overflow-hidden pt-10 md:pt-16 pb-0"
+      className="relative min-h-screen bg-[#050505] flex flex-col justify-between overflow-hidden pt-24"
     >
-      <div className="container mx-auto max-w-6xl px-5 md:px-10 pb-14 md:pb-20 animate-pop-in">
-        {/* Top brand stamp row */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-10 md:mb-14">
-          <div className="inline-flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#f5c400] border-[2.5px] border-[#0d0d12] shadow-[4px_4px_0_#0d0d12] flex items-center justify-center font-display text-2xl font-bold text-[#0d0d12] -rotate-3">
-              V
-            </div>
-            <div>
-              <p className="font-display font-bold text-lg leading-none text-[#0d0d12]">
-                VENNY STUDIO
-              </p>
-              <p className="text-xs font-bold text-[#525263] mt-0.5">
-                Medya · Organizasyon · Reklam
-              </p>
-            </div>
-          </div>
+      {/* Subtle architectural grid & warm solar-gold halo */}
+      <div className="absolute inset-0 studio-grain opacity-60 pointer-events-none" />
+      <div className="absolute top-[12%] right-[8%] w-[520px] h-[520px] gold-halo pointer-events-none" />
+      <div className="absolute bottom-[10%] left-[-120px] w-[420px] h-[420px] gold-halo opacity-60 pointer-events-none" />
 
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border-2 border-[#0d0d12] shadow-[3px_3px_0_#0d0d12] text-xs font-bold text-[#0d0d12]">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#10b981] animate-pulse" />
-            Yeni projeler için uygunuz
-          </div>
-        </div>
-
-        {/* Split Editorial Hero */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Copy */}
+      {/* Main Editorial Hero */}
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-10 flex-1 flex items-center py-12 md:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center w-full animate-rise">
+          {/* Left Typography */}
           <div className="lg:col-span-7">
-            <span className="sticker-badge mb-6">
-              <span>✦</span>
-              Fikirden Gerçeğe, Her Alanda
-            </span>
+            <div className="flex items-center gap-3 mb-7">
+              <span className="w-8 h-px bg-[#ffd01a]" />
+              <span className="text-[11px] uppercase tracking-[0.3em] text-[#ffd01a] font-semibold">
+                İstanbul · Medya, Organizasyon &amp; Reklam
+              </span>
+            </div>
 
-            <h1 className="font-display text-5xl sm:text-6xl xl:text-[72px] font-bold text-[#0d0d12] leading-[1.03] tracking-tight mb-6">
-              Markanı{' '}
-              <span className="inline-block bg-[#f5c400] px-3.5 py-0.5 rounded-2xl border-[2.5px] border-[#0d0d12] shadow-[5px_5px_0_#0d0d12] -rotate-1">
-                Sıradanlıktan
-              </span>{' '}
-              Çıkarıyoruz.
+            <h1 className="font-display text-4xl sm:text-6xl xl:text-[68px] font-bold text-[#faf7ee] leading-[1.06] mb-7">
+              Fikirden Gerçeğe,{' '}
+              <span className="text-solar-gold">Her Alanda</span> İz Bırakan İşler.
             </h1>
 
-            <p className="text-base sm:text-lg text-[#525263] font-semibold max-w-xl leading-relaxed mb-8">
-              Venny Studio; genç enerjisi ve profesyonel ekibiyle medya prodüksiyonu,
-              unutulmaz organizasyonlar ve ses getiren reklam kampanyaları üretir.
+            <p className="text-base md:text-lg text-[#9e9a8e] max-w-xl leading-relaxed mb-10">
+              Venny Studio olarak yüksek enerjili organizasyonlar, sinematik medya prodüksiyonu
+              ve akılda kalan reklam kampanyalarıyla markanı sahnenin merkezine taşıyoruz.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 mb-10">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12">
               <Button
                 variant="primary"
                 size="lg"
-                onClick={() =>
-                  document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' })
-                }
+                onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
               >
-                Projeleri Keşfet →
+                Projeni Konuşalım
+                <span aria-hidden="true">→</span>
               </Button>
               <Button
                 variant="secondary"
                 size="lg"
-                onClick={() =>
-                  document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })
-                }
+                onClick={() => document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' })}
               >
-                Teklif Al
+                Seçkin Projeler
               </Button>
             </div>
 
-            {/* Compact Sticker Stats */}
-            <div className="flex flex-wrap gap-3">
-              {[
-                { num: '100+', label: 'Etkinlik' },
-                { num: '50+', label: 'Marka' },
-                { num: '5+ Yıl', label: 'Deneyim' },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="pop-card-sm bg-white rounded-2xl px-4 py-2.5 flex items-baseline gap-2"
-                >
-                  <span className="font-display font-bold text-lg text-[#0d0d12]">{stat.num}</span>
-                  <span className="text-xs font-bold text-[#525263] uppercase tracking-wide">
-                    {stat.label}
-                  </span>
-                </div>
-              ))}
+            {/* Minimal Hairline Metadata */}
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-3 pt-6 border-t border-[#faf7ee]/10 text-xs uppercase tracking-[0.2em] text-[#9e9a8e]">
+              <span>100+ Etkinlik</span>
+              <span>50+ Marka</span>
+              <span>5+ Yıl Deneyim</span>
             </div>
           </div>
 
-          {/* Right Playful Visual Collage */}
-          <div className="lg:col-span-5 relative flex items-center justify-center pt-4 lg:pt-0">
-            <div className="relative w-full max-w-[400px]">
-              {/* Main Poster Card */}
-              <div className="pop-card rounded-[28px] bg-[#0d0d12] p-7 text-white relative overflow-hidden">
-                <div className="flex items-center justify-between mb-6">
-                  <span className="font-display text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#f5c400] text-[#0d0d12] border-2 border-[#0d0d12]">
-                    Studio 2026
-                  </span>
-                  <span className="text-xs font-bold text-white/60">#yaratıcıgüç</span>
-                </div>
+          {/* Right Iconic Logo Showcase */}
+          <div className="lg:col-span-5 flex items-center justify-center">
+            <div className="relative w-full max-w-[420px] aspect-square flex items-center justify-center">
+              {/* Thin golden orbit rings */}
+              <div className="absolute inset-4 rounded-full border border-[#ffd01a]/15 pointer-events-none" />
+              <div className="absolute inset-12 rounded-full border border-[#faf7ee]/8 pointer-events-none" />
+              <div className="absolute inset-0 gold-halo pointer-events-none" />
 
-                <div className="rounded-2xl bg-[#f5c400] border-[2.5px] border-white/10 p-8 flex flex-col items-center justify-center text-center mb-6">
-                  <span className="font-display text-7xl font-bold text-[#0d0d12] leading-none mb-2">
-                    V
-                  </span>
-                  <span className="font-display text-lg font-bold text-[#0d0d12]">
-                    Yaratıcı Prodüksiyon
-                  </span>
-                  <span className="text-xs font-bold text-[#0d0d12]/70 mt-1">
-                    İstanbul &amp; Tüm Türkiye
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3 text-left">
-                  <div className="rounded-xl bg-white/10 border border-white/15 p-3">
-                    <p className="text-[11px] text-white/60 font-bold">ODAĞIMIZ</p>
-                    <p className="font-display text-sm font-bold text-[#f5c400] mt-0.5">
-                      Etki &amp; Estetik
-                    </p>
-                  </div>
-                  <div className="rounded-xl bg-white/10 border border-white/15 p-3">
-                    <p className="text-[11px] text-white/60 font-bold">YAKLAŞIM</p>
-                    <p className="font-display text-sm font-bold text-white mt-0.5">
-                      Uçtan Uca
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Floating Sticker Tags */}
-              <div className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#ff6b35] text-white border-[2.5px] border-[#0d0d12] shadow-[4px_4px_0_#0d0d12] font-display text-xs font-bold absolute -top-5 -right-4 animate-float-sticker">
-                <span>●</span>
-                Canlı &amp; Dinamik
-              </div>
-              <div className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0d0d12] border-[2.5px] border-[#0d0d12] shadow-[4px_4px_0_#0d0d12] font-display text-xs font-bold absolute -bottom-4 -left-5 animate-float-sticker-alt">
-                <span className="text-[#f5c400]">★</span>
-                %100 Özgün İşler
-              </div>
+              <Image
+                src="/venny-studio-logo.png"
+                alt="Venny Studio Logo"
+                width={420}
+                height={420}
+                priority
+                className="relative z-10 w-[86%] h-[86%] object-contain logo-blend drop-shadow-[0_0_45px_rgba(255,208,26,0.28)]"
+              />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Crisp Black & Gold Marquee Ticker */}
-      <div className="w-full bg-[#0d0d12] text-[#f5c400] border-y-[2.5px] border-[#0d0d12] py-4 overflow-hidden">
+      {/* Subtle Hairline Ticker */}
+      <div className="relative z-10 border-y border-[#ffd01a]/18 bg-[#0c0c0e]/70 backdrop-blur-sm py-4 overflow-hidden">
         <div className="animate-marquee">
-          {[...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, i) => (
-            <div key={i} className="flex items-center gap-7 mx-6 whitespace-nowrap">
-              <span className="font-display text-sm md:text-base font-bold tracking-widest">
+          {[...tickerItems, ...tickerItems, ...tickerItems, ...tickerItems].map((item, idx) => (
+            <div key={idx} className="flex items-center gap-8 mx-7 whitespace-nowrap">
+              <span className="font-display text-xs md:text-sm tracking-[0.26em] text-[#faf7ee]/80">
                 {item}
               </span>
-              <span className="text-white text-sm">✦</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#ffd01a]" />
             </div>
           ))}
         </div>

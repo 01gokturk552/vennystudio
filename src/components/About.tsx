@@ -1,123 +1,92 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { Button } from './Button';
 
-type StepKey = 1 | 2 | 3;
-
-const PROCESS_STEPS: Record<
-  StepKey,
-  { badge: string; title: string; subtitle: string; items: { label: string; desc: string }[] }
-> = {
-  1: {
-    badge: 'Adım 01 · Keşif',
-    title: 'Fikir, Brif & Strateji',
-    subtitle: 'Önce markanı ve hedef kitleni gerçekten dinliyoruz.',
-    items: [
-      {
-        label: 'Tanışma & Hedef Analizi',
-        desc: 'Markanın sesini, hedefini ve neye gerçekten ihtiyaç duyduğunu netleştiriyoruz.',
-      },
-      {
-        label: 'Konsept & Yaratıcı Yol Haritası',
-        desc: 'Sıradan olmayan fikirler geliştirip somut bir takvim ve bütçe planı çıkarıyoruz.',
-      },
-      {
-        label: 'Onay & Hazırlık',
-        desc: 'Tüm detayları birlikte onaylıyor, üretim sürecini tek ekipte başlatıyoruz.',
-      },
-    ],
+const STAGES = [
+  {
+    step: '01',
+    title: 'Keşif & Strateji',
+    summary: 'Markanı, hedef kitleni ve rekabet ortamını analiz ederek güçlü bir konsept zemini kuruyoruz.',
+    points: ['Hedef & brif analizi', 'Yaratıcı konsept geliştirme', 'Net takvim & bütçe planı'],
   },
-  2: {
-    badge: 'Adım 02 · Üretim',
-    title: 'Tasarım, Çekim & Kurgu',
-    subtitle: 'Planı sahada ve ekranda yüksek enerjiyle hayata geçiriyoruz.',
-    items: [
-      {
-        label: 'Görsel & İçerik Üretimi',
-        desc: 'Fotoğraf, video, grafik tasarım ve etkinlik kurulumları eşzamanlı yürütülüyor.',
-      },
-      {
-        label: 'Anlık İletişim & Revizyon',
-        desc: 'Sürecin her aşamasında şeffaf paylaşımla hızlı ve temiz revizyonlar alıyorsun.',
-      },
-      {
-        label: 'Kalite & Son Kontrol',
-        desc: 'Yayına veya sahneye çıkmadan önce her piksel ve her dakika test ediliyor.',
-      },
-    ],
+  {
+    step: '02',
+    title: 'Üretim & Tasarım',
+    summary: 'Çekim, kurgu, sahne tasarımı ve dijital uygulamaları tek ekipte yüksek standartla üretiyoruz.',
+    points: ['Fotoğraf & video prodüksiyon', 'Etkinlik & sahne hazırlığı', 'Hızlı revizyon & onay süreci'],
   },
-  3: {
-    badge: 'Adım 03 · Etki',
-    title: 'Yayın, Sahne & Büyüme',
-    subtitle: 'İş teslim etmekle kalmıyor, ölçülebilir iz bırakıyoruz.',
-    items: [
-      {
-        label: 'Lansman & Canlı Yönetim',
-        desc: 'Kampanya yayını veya etkinlik günü tüm operasyonu biz yönetiyoruz.',
-      },
-      {
-        label: 'Performans & Geri Bildirim',
-        desc: 'Erişim, etkileşim ve katılımcı deneyimini net verilerle raporluyoruz.',
-      },
-      {
-        label: 'Sürekli İş Birliği',
-        desc: 'Sonraki kampanyalarda ve etkinliklerde markanın yanında büyümeye devam ediyoruz.',
-      },
-    ],
+  {
+    step: '03',
+    title: 'Sahne & Etki',
+    summary: 'Yayına veya etkinlik gününe kadar tüm operasyonu yönetiyor, sonuçları şeffafça ölçüyoruz.',
+    points: ['Canlı etkinlik & yayın yönetimi', 'Erişim & etkileşim raporu', 'Sürekli marka iş birliği'],
   },
-};
+];
 
 export const About: React.FC = () => {
-  const [activeStep, setActiveStep] = useState<StepKey>(1);
-  const current = PROCESS_STEPS[activeStep];
+  const [activeStage, setActiveStage] = useState(0);
+  const current = STAGES[activeStage];
 
   return (
-    <section id="about" className="py-20 md:py-28 bg-[#fef6d8] border-y-[2.5px] border-[#0d0d12]">
-      <div className="container mx-auto max-w-6xl px-5 md:px-10">
-        {/* Top About Intro */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16">
+    <section id="about" className="py-24 md:py-32 bg-[#0c0c0e] border-y border-[#faf7ee]/10">
+      <div className="max-w-7xl mx-auto px-6 md:px-10">
+        {/* Split Manifesto */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-24">
           <div className="lg:col-span-5">
-            <div className="pop-card rounded-[28px] bg-white p-7 relative">
-              <div className="aspect-[4/3] rounded-2xl bg-[#f5c400] border-[2.5px] border-[#0d0d12] flex flex-col items-center justify-center p-6 text-center mb-5">
-                <div className="w-20 h-20 rounded-2xl bg-[#0d0d12] text-[#f5c400] flex items-center justify-center font-display text-5xl font-bold shadow-[4px_4px_0_rgba(13,13,18,0.3)] -rotate-3 mb-3">
-                  V
-                </div>
-                <p className="font-display text-xl font-bold text-[#0d0d12]">Venny Studio</p>
-                <p className="text-xs font-bold text-[#0d0d12]/75 mt-1">
-                  Genç Dinamizm · Profesyonel Disiplin
+            <div className="relative aspect-[4/5] rounded-3xl bg-[#050505] border border-[#ffd01a]/25 overflow-hidden flex flex-col items-center justify-center p-10">
+              <div className="absolute inset-0 gold-halo opacity-80 pointer-events-none" />
+              <Image
+                src="/venny-studio-logo.png"
+                alt="Venny Studio"
+                width={256}
+                height={256}
+                className="relative z-10 w-64 h-64 object-contain logo-blend mb-6"
+              />
+              <div className="relative z-10 text-center">
+                <p className="text-[11px] uppercase tracking-[0.35em] text-[#ffd01a] font-semibold">
+                  İstanbul · Creative House
                 </p>
-              </div>
-              <div className="grid grid-cols-2 gap-3 text-center">
-                <div className="rounded-xl bg-[#fef6d8] border-2 border-[#0d0d12] py-2.5 px-2">
-                  <p className="font-display text-lg font-bold text-[#0d0d12]">24 Saat</p>
-                  <p className="text-[11px] font-bold text-[#525263]">Hızlı Dönüş</p>
-                </div>
-                <div className="rounded-xl bg-[#0d0d12] border-2 border-[#0d0d12] py-2.5 px-2">
-                  <p className="font-display text-lg font-bold text-[#f5c400]">Tek Ekip</p>
-                  <p className="text-[11px] font-bold text-white/75">Tam Kontrol</p>
-                </div>
+                <p className="text-xs text-[#9e9a8e] mt-2">
+                  Medya · Organizasyon · Reklam
+                </p>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <span className="sticker-badge mb-5">Biz Kimiz?</span>
-            <h2 className="font-display text-4xl md:text-5xl font-bold text-[#0d0d12] leading-tight mb-5">
-              Fikirlerin Ötesinde,{' '}
-              <span className="underline decoration-[#f5c400] decoration-[6px] underline-offset-4">
-                Gerçek Etki.
-              </span>
+            <p className="text-[11px] uppercase tracking-[0.3em] text-[#ffd01a] font-semibold mb-4">
+              Stüdyo Hakkında
+            </p>
+            <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#faf7ee] leading-[1.1] mb-7">
+              Sıradan Değil,{' '}
+              <span className="text-solar-gold">Hatırlanan</span> Deneyimler Tasarlıyoruz.
             </h2>
-            <p className="text-base md:text-lg font-semibold text-[#262632] leading-relaxed mb-4">
-              Yaratıcılığı, profesyonelliği ve genç dinamizmi bir araya getiren Venny Studio;
-              medya, organizasyon ve reklam alanlarında markalara ve topluluklara değer katmak
-              için kuruldu.
+            <p className="text-[#faf7ee]/75 text-base md:text-lg leading-relaxed mb-5">
+              Yaratıcılığı, profesyonelliği ve genç dinamizmi aynı çatı altında buluşturan Venny
+              Studio; markaların ve toplulukların hikayesini yüksek estetikle anlatmak için kuruldu.
             </p>
-            <p className="text-base font-semibold text-[#525263] leading-relaxed mb-8">
-              Şablon işler değil, gerçekten konuşulan projeler üretiyoruz. Her markanın kendi
-              hikayesine özel dil, ritim ve görsel dünya tasarlıyoruz.
+            <p className="text-[#9e9a8e] text-base leading-relaxed mb-10">
+              Hazır şablonlarla değil, her markaya özel enerji, ışık ve ritimle çalışıyoruz.
+              Sahnenin arkasından ekranın önüne kadar her detay imzamızı taşır.
             </p>
+
+            <div className="grid grid-cols-3 gap-6 py-6 border-y border-[#faf7ee]/10 mb-10">
+              <div>
+                <p className="font-display text-2xl font-bold text-[#ffd01a]">24s</p>
+                <p className="text-xs text-[#9e9a8e] mt-1">Hızlı Dönüş</p>
+              </div>
+              <div>
+                <p className="font-display text-2xl font-bold text-[#faf7ee]">360°</p>
+                <p className="text-xs text-[#9e9a8e] mt-1">Uçtan Uca</p>
+              </div>
+              <div>
+                <p className="font-display text-2xl font-bold text-[#faf7ee]">%100</p>
+                <p className="text-xs text-[#9e9a8e] mt-1">Özgün Kurgu</p>
+              </div>
+            </div>
+
             <Button
               variant="outline"
               size="md"
@@ -128,67 +97,58 @@ export const About: React.FC = () => {
           </div>
         </div>
 
-        {/* Interactive 3-Step Roadmap (inspired by Elis Çalıştay ROADMAP_DAYS) */}
-        <div className="pop-card rounded-[28px] bg-white p-6 md:p-10">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        {/* Minimal Horizontal 3-Stage Process */}
+        <div>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="font-display text-xs font-bold uppercase tracking-widest text-[#ff6b35]">
-                Nasıl Çalışıyoruz?
-              </span>
-              <h3 className="font-display text-2xl md:text-3xl font-bold text-[#0d0d12] mt-1">
-                3 Adımda Fikirden Yayına
+              <p className="text-[11px] uppercase tracking-[0.3em] text-[#ffd01a] font-semibold mb-3">
+                Çalışma Süreci
+              </p>
+              <h3 className="font-display text-2xl md:text-4xl font-bold text-[#faf7ee]">
+                Fikirden Sahneye 3 Adım
               </h3>
             </div>
-
-            <div className="flex flex-wrap gap-2">
-              {([1, 2, 3] as StepKey[]).map((step) => {
-                const isActive = activeStep === step;
-                return (
-                  <button
-                    key={step}
-                    type="button"
-                    onClick={() => setActiveStep(step)}
-                    className={`font-display text-xs md:text-sm font-bold px-4 py-2 rounded-full border-2 border-[#0d0d12] cursor-pointer transition-all duration-150 ${
-                      isActive
-                        ? 'bg-[#0d0d12] text-[#f5c400] shadow-[3px_3px_0_#f5c400]'
-                        : 'bg-[#fef6d8] text-[#0d0d12] hover:bg-[#f5c400]'
-                    }`}
-                  >
-                    0{step}. {step === 1 ? 'Keşif' : step === 2 ? 'Üretim' : 'Etki'}
-                  </button>
-                );
-              })}
+            <div className="flex gap-6 border-b border-[#faf7ee]/12">
+              {STAGES.map((stage, idx) => (
+                <button
+                  key={stage.step}
+                  type="button"
+                  onClick={() => setActiveStage(idx)}
+                  className={`pb-3 text-xs uppercase tracking-[0.2em] font-semibold transition-colors relative cursor-pointer ${
+                    activeStage === idx ? 'text-[#ffd01a]' : 'text-[#9e9a8e] hover:text-[#faf7ee]'
+                  }`}
+                >
+                  {stage.step} · {stage.title.split(' ')[0]}
+                  {activeStage === idx && (
+                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#ffd01a]" />
+                  )}
+                </button>
+              ))}
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#fffdf5] border-2 border-[#0d0d12] p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
-              <div>
-                <span className="inline-block font-display text-xs font-bold px-3 py-1 rounded-full bg-[#f5c400] border-2 border-[#0d0d12] text-[#0d0d12] mb-2">
-                  {current.badge}
-                </span>
-                <h4 className="font-display text-xl md:text-2xl font-bold text-[#0d0d12]">
-                  {current.title}
-                </h4>
-              </div>
-              <p className="text-sm font-semibold text-[#525263] max-w-sm">{current.subtitle}</p>
+          <div className="rounded-3xl bg-[#050505] border border-[#faf7ee]/10 p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6">
+              <span className="font-display text-sm font-bold text-[#ffd01a] block mb-2">
+                ADIM {current.step}
+              </span>
+              <h4 className="font-display text-2xl md:text-3xl font-bold text-[#faf7ee] mb-3">
+                {current.title}
+              </h4>
+              <p className="text-[#9e9a8e] text-sm md:text-base leading-relaxed">
+                {current.summary}
+              </p>
             </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {current.items.map((item, idx) => (
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {current.points.map((pt, i) => (
                 <div
-                  key={item.label}
-                  className="pop-card-sm rounded-2xl bg-white p-5"
+                  key={pt}
+                  className="rounded-2xl bg-[#0c0c0e] border border-[#faf7ee]/10 p-4"
                 >
-                  <span className="font-display text-xs font-bold text-[#ff6b35] block mb-1.5">
-                    0{activeStep}.{idx + 1}
+                  <span className="text-[11px] font-bold text-[#ffd01a] block mb-2">
+                    0{i + 1}
                   </span>
-                  <p className="font-display font-bold text-base text-[#0d0d12] mb-1.5">
-                    {item.label}
-                  </p>
-                  <p className="text-sm font-semibold text-[#525263] leading-relaxed">
-                    {item.desc}
-                  </p>
+                  <p className="text-sm font-medium text-[#faf7ee]/90 leading-snug">{pt}</p>
                 </div>
               ))}
             </div>

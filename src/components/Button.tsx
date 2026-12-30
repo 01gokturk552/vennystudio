@@ -14,18 +14,21 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const baseStyles =
-    'font-display inline-flex items-center justify-center gap-2 font-bold rounded-full border-[2.5px] border-[#0d0d12] transition-all duration-150 cursor-pointer shadow-[4px_4px_0_#0d0d12] hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[6px_6px_0_#0d0d12] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_#0d0d12] disabled:opacity-60 disabled:cursor-not-allowed';
+    'inline-flex items-center justify-center gap-2.5 font-semibold tracking-wide rounded-full transition-all duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
 
   const variantStyles = {
-    primary: 'bg-[#f5c400] text-[#0d0d12] hover:bg-[#ffcf26]',
-    secondary: 'bg-white text-[#0d0d12] hover:bg-[#fef6d8]',
-    outline: 'bg-[#0d0d12] text-[#f5c400] hover:bg-[#262632]',
+    primary:
+      'bg-gradient-to-r from-[#ffd01a] via-[#f5b700] to-[#e09600] text-[#050505] hover:shadow-[0_0_32px_rgba(255,208,26,0.38)] hover:brightness-105',
+    secondary:
+      'bg-white/[0.04] text-[#faf7ee] border border-[#faf7ee]/20 hover:border-[#ffd01a]/60 hover:text-[#ffd01a]',
+    outline:
+      'bg-transparent text-[#ffd01a] border border-[#ffd01a]/55 hover:bg-[#ffd01a] hover:text-[#050505]',
   };
 
   const sizeStyles = {
-    sm: 'px-4 py-2 text-sm',
-    md: 'px-6 py-3 text-sm md:text-base',
-    lg: 'px-8 py-3.5 text-base md:text-lg',
+    sm: 'px-5 py-2 text-xs uppercase tracking-[0.14em]',
+    md: 'px-6 py-3 text-sm',
+    lg: 'px-8 py-4 text-sm md:text-base',
   };
 
   return (
